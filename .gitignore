@@ -1,0 +1,18 @@
+# Editor & swap files
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Local Lua / LSP settings (often contain machine-specific paths)
+.luarc.json
+.luacheckrc.local
+
+# Local scratch / AI instruction files (uncomment if you don't want these public)
+# INSTRUCTIONS.md
+# json-format.json
+
+# Test / coverage artifacts (if added later)
+luacov.report.out
+luacov.stats.out

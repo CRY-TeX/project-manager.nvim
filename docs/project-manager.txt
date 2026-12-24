@@ -1,0 +1,104 @@
+*project-manager.txt*    Manage and switch between project directories
+
+==============================================================================
+TABLE OF CONTENTS                                  *project-manager-contents*
+
+  1. Introduction .......................... |project-manager-introduction|
+  2. Requirements .......................... |project-manager-requirements|
+  3. Configuration ......................... |project-manager-configuration|
+  4. Commands .............................. |project-manager-commands|
+  5. Keymaps ............................... |project-manager-keymaps|
+  6. Data Storage .......................... |project-manager-storage|
+
+==============================================================================
+1. INTRODUCTION                                *project-manager-introduction*
+
+project-manager.nvim is a lightweight Neovim plugin for saving, managing, and
+quickly switching between project directories using Telescope.
+
+Projects are persisted as a JSON file containing their name, normalized path,
+and last-opened timestamp.
+
+==============================================================================
+2. REQUIREMENTS                                *project-manager-requirements*
+
+  - Neovim >= 0.8
+  - telescope.nvim (https://github.com/nvim-telescope/telescope.nvim)
+
+==============================================================================
+3. CONFIGURATION                              *project-manager-configuration*
+
+Call `setup()` in your Neovim configuration to initialize the plugin and
+optionally override defaults: >lua
+
+  require("project-manager").setup({
+    storage_path = vim.fn.stdpath("data") .. "/project-manager.json",
+    keymaps = {
+      save = "<leader>ps",
+      open = "<leader>po",
+      recent = "<leader>pr",
+      delete = "<leader>pd",
+      rename = "<leader>pn",
+      list = "<leader>pl",
+    },
+  })
+<
+To disable a specific default keymap, set its value to `false`.
+
+==============================================================================
+4. COMMANDS                                        *project-manager-commands*
+
+:ProjectSave                                                   *:ProjectSave*
+    Save the current working directory as a project. Prompts for a project
+    name and defaults to the directory basename.
+
+:ProjectOpen                                                   *:ProjectOpen*
+    Open a Telescope picker to select and switch to a saved project. Changes
+    Neovim's working directory and updates `last_opened`.
+
+:ProjectRecent                                               *:ProjectRecent*
+    Open a Telescope picker listing saved projects sorted by `last_opened` in
+    descending order (most recently opened first).
+
+:ProjectDelete                                               *:ProjectDelete*
+    Open a Telescope picker to select and remove a saved project.
+
+:ProjectRename                                               *:ProjectRename*
+    Open a Telescope picker to select and rename an existing project.
+
+:ProjectList                                                   *:ProjectList*
+    Print all saved projects (name, path, and `last_opened`) in the Neovim
+    command line.
+
+==============================================================================
+5. KEYMAPS                                          *project-manager-keymaps*
+
+Default normal-mode keymaps (configurable via `setup()`):
+
+  `<leader>ps`    Run |:ProjectSave|
+  `<leader>po`    Run |:ProjectOpen|
+  `<leader>pr`    Run |:ProjectRecent|
+  `<leader>pd`    Run |:ProjectDelete|
+  `<leader>pn`    Run |:ProjectRename|
+  `<leader>pl`    Run |:ProjectList|
+
+==============================================================================
+6. DATA STORAGE                                     *project-manager-storage*
+
+Projects are stored at: >
+  vim.fn.stdpath("data") .. "/project-manager.json"
+<
+On Linux, this typically resolves to: >
+  ~/.local/share/nvim/project-manager.json
+<
+Example JSON entry: >json
+  [
+    {
+      "name": "my-neovim-config",
+      "path": "/home/user/.config/nvim",
+      "last_opened": "2026-12-24T15:14:00Z"
+    }
+  ]
+<
+==============================================================================
+vim:tw=78:ts=8:ft=help:norl:
